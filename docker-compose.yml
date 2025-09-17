@@ -1,0 +1,18 @@
+version: "3"
+services:
+  pejinextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile    
+    image: pejmanhkh/peji-nextjs:latest
+    container_name: peji-nextjs
+    expose:
+      - "3000"
+    ports:
+      - "3006:3000"
+    restart: unless-stopped
+    networks:
+      - next-net
+
+networks:
+  next-net:
