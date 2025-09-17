@@ -21,6 +21,16 @@ export async function middleware(request: NextRequest) {
     response.headers.set('x-origin', origin);
     response.headers.set('x-pathname', pathname);
 
+    if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+        return response
+    }
+
+    if (url.protocol === 'http:' || !url.hostname.startsWith('www.')) {
+        url.protocol = 'https:'
+        url.hostname = 'www.' + url.hostname.replace(/^www\./, '')
+        return NextResponse.redirect(url, 301)
+    }
+
     return response
 }
 
